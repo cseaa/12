@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Buildora | Enterprise Expo Companion</title>
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Buildora">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: { gold: '#EAB308', blue: '#3B82F6', emerald: '#10B981', rose: '#F43F5E', violet: '#8B5CF6' },
+                        dark: { bg: '#0B1120', card: '#1E293B', border: '#334155' }
+                    },
+                    animation: {
+                        'slide-up': 'slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'fade-in': 'fadeIn 0.2s ease-out',
+                        'bounce-subtle': 'bounceSubtle 0.3s ease-in-out',
+                    },
+                    keyframes: {
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        bounceSubtle: { '0%, 100%': { transform: 'scale(1)' }, '50%': { transform: 'scale(0.95)' } }
+                    },
+                    padding: { 'safe-bottom': 'env(safe-area-inset-bottom)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root { --app-height: 100%; --primary-color: #EAB308; }
+        
+        html, body { 
+            height: 100%; 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; /* Ensure full viewport height */
+        }
+
+        .dark body { background-color: #020617; }
+
+        /* The App Container */
+        #app {
+            width: 100%;
+            height: 100%;
+            background: white;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: none;
+        }
+
+        /* Desktop specific styling to mimic mobile phone */
+        @media (min-width: 480px) {
+            #app {
+                width: 100%;
+                max-width: 400px;
+                height: 100%;
+                max-height: 850px; /* Reasonable mobile height on desktop */
+                border-radius: 30px;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+                /* Removed thick bezel as requested to look less like a template, just a clean app window */
+                border: 1px solid rgba(0,0,0,0.1); 
+            }
+            .dark #app {
+                border: 1px solid rgba(255,255,255,0.1);
+            }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid rgba(255,255,255,0.6); }
+        .dark .glass { background: rgba(15, 23, 42, 0.85); border-top: 1px solid rgba(255,255,255,0.08); }
+        
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border: 1px solid rgba(200,200,200,0.3); }
+        .dark .glass-card { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255,255,255,0.05); }
+
+        .theme-gold { --primary-color: #EAB308; }
+        .theme-blue { --primary-color: #3B82F6; }
+        .theme-emerald { --primary-color: #10B981; }
+        .theme-rose { --primary-color: #F43F5E; }
+        .theme-violet { --primary-color: #8B5CF6; }
+
+        .text-primary { color: var(--primary-color) !important; }
+        .bg-primary { background-color: var(--primary-color) !important; }
+        .border-primary { border-color: var(--primary-color) !important; }
+        .ring-primary { --tw-ring-color: var(--primary-color) !important; }
+
+        .tap-effect:active { transform: scale(0.96); transition: transform 0.1s; }
+        .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+</head>
+<body class="transition-colors duration-300 antialiased theme-gold">
+
+    <div id="app" class="bg-white dark:bg-dark-bg text-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+        <!-- Header -->
+        <header class="h-16 px-5 flex items-center justify-between z-30 bg-white/90 dark:bg-dark-bg/90 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 shrink-0">
+            <div class="flex items-center gap-3">
+                <a href="#" class="relative group tap-effect">
+                    <div class="w-10 h-10 rounded-[12px] overflow-hidden shadow-lg shadow-primary/20 ring-2 ring-gray-100 dark:ring-gray-700">
+                        <div class="w-full h-full bg-slate-900 flex items-center justify-center text-white font-bold text-lg">B</div>
+                    </div>
+                </a>
+                <div class="flex flex-col">
+                    <span class="text-lg font-bold tracking-tight leading-none dark:text-white">BUILDORA</span>
+                    <span class="text-[10px] font-bold text-primary uppercase tracking-widest mt-0.5">IMTEX 2026</span>
+                </div>
+            </div>
+            <button onclick="app.toggleSettings()" class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white bg-gray-50 dark:bg-white/5 tap-effect">
+                <i data-lucide="settings-2" class="w-5 h-5"></i>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-view" class="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar relative pb-32 scroll-smooth bg-slate-50 dark:bg-dark-bg">
+            <!-- Injected via JS -->
+        </main>
+
+        <!-- Bottom Nav -->
+        <nav class="absolute bottom-0 w-full z-40 safe-pb bg-transparent pointer-events-none">
+            <div class="glass px-2 pb-2 pt-2 flex justify-between items-end pointer-events-auto rounded-t-2xl mx-2 mb-2 shadow-2xl border border-white/40 dark:border-white/5">
+                <button onclick="router.navigate('home')" id="nav-home" class="nav-item group flex-1 flex flex-col items-center gap-1 p-2 tap-effect rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+                    <i data-lucide="layout-grid" class="w-6 h-6 text-gray-400 group-[.active]:text-primary transition-colors"></i>
+                    <span class="text-[9px] font-bold text-gray-400 group-[.active]:text-primary transition-colors uppercase tracking-wide" data-i18n="nav_home">Home</span>
+                </button>
+                <button onclick="router.navigate('services')" id="nav-services" class="nav-item group flex-1 flex flex-col items-center gap-1 p-2 tap-effect rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+                    <i data-lucide="layers" class="w-6 h-6 text-gray-400 group-[.active]:text-primary transition-colors"></i>
+                    <span class="text-[9px] font-bold text-gray-400 group-[.active]:text-primary transition-colors uppercase tracking-wide" data-i18n="nav_services">Services</span>
+                </button>
+                <div class="relative -top-8 px-2">
+                    <button onclick="router.navigate('cart')" class="w-14 h-14 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl shadow-slate-900/30 flex items-center justify-center transform transition-transform hover:scale-105 active:scale-95 border-4 border-white dark:border-dark-bg ring-2 ring-transparent group-[.active]:ring-primary">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold h-5 w-5 flex items-center justify-center rounded-full border-2 border-white dark:border-dark-bg hidden animate-fade-in">0</span>
+                    </button>
+                </div>
+                <button onclick="router.navigate('account')" id="nav-account" class="nav-item group flex-1 flex flex-col items-center gap-1 p-2 tap-effect rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+                    <i data-lucide="user" class="w-6 h-6 text-gray-400 group-[.active]:text-primary transition-colors"></i>
+                    <span class="text-[9px] font-bold text-gray-400 group-[.active]:text-primary transition-colors uppercase tracking-wide" data-i18n="nav_account">Account</span>
+                </button>
+                <button onclick="router.navigate('support')" id="nav-support" class="nav-item group flex-1 flex flex-col items-center gap-1 p-2 tap-effect rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+                    <i data-lucide="life-buoy" class="w-6 h-6 text-gray-400 group-[.active]:text-primary transition-colors"></i>
+                    <span class="text-[9px] font-bold text-gray-400 group-[.active]:text-primary transition-colors uppercase tracking-wide" data-i18n="nav_support">Help</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="fixed inset-0 z-50 hidden">
+            <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity opacity-0" id="settings-backdrop" onclick="app.toggleSettings()"></div>
+            <div class="absolute bottom-0 w-full max-w-full md:max-w-[400px] mx-auto left-0 right-0 bg-white dark:bg-dark-card rounded-t-3xl p-6 shadow-2xl transform translate-y-full transition-transform duration-300 ease-out safe-pb" id="settings-panel">
+                <div class="flex justify-center mb-6"><div class="w-12 h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full"></div></div>
+                <h3 class="text-xl font-bold mb-6 dark:text-white flex items-center gap-2"><i data-lucide="sliders" class="w-5 h-5"></i> <span data-i18n="settings_title">Settings</span></h3>
+                
+                <div class="space-y-6 max-h-[60vh] overflow-y-auto no-scrollbar pb-10">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-3" data-i18n="settings_lang">Language</label>
+                        <div class="grid grid-cols-2 gap-2" id="lang-grid"></div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-3" data-i18n="settings_appearance">Appearance</label>
+                        <div class="flex bg-gray-100 dark:bg-gray-800 p-1 rounded-xl">
+                            <button onclick="app.setThemeMode('light')" id="btn-mode-light" class="flex-1 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all"><i data-lucide="sun" class="w-4 h-4"></i> Light</button>
+                            <button onclick="app.setThemeMode('dark')" id="btn-mode-dark" class="flex-1 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all"><i data-lucide="moon" class="w-4 h-4"></i> Dark</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-3" data-i18n="settings_accent">Brand Accent</label>
+                        <div class="flex justify-between items-center px-1">
+                            <button onclick="app.setAccent('gold')" class="w-10 h-10 rounded-full bg-yellow-500 ring-2 ring-offset-2 ring-transparent focus:ring-yellow-500 transition-all"></button>
+                            <button onclick="app.setAccent('blue')" class="w-10 h-10 rounded-full bg-blue-500 ring-2 ring-offset-2 ring-transparent focus:ring-blue-500 transition-all"></button>
+                            <button onclick="app.setAccent('emerald')" class="w-10 h-10 rounded-full bg-emerald-500 ring-2 ring-offset-2 ring-transparent focus:ring-emerald-500 transition-all"></button>
+                            <button onclick="app.setAccent('rose')" class="w-10 h-10 rounded-full bg-rose-500 ring-2 ring-offset-2 ring-transparent focus:ring-rose-500 transition-all"></button>
+                            <button onclick="app.setAccent('violet')" class="w-10 h-10 rounded-full bg-violet-500 ring-2 ring-offset-2 ring-transparent focus:ring-violet-500 transition-all"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4 w-full flex justify-center">
+            <div class="glass-card px-5 py-3 rounded-full shadow-2xl border border-white/20 flex items-center gap-3 backdrop-blur-xl bg-white/90 dark:bg-slate-800/90 max-w-[90%]">
+                <div class="bg-primary rounded-full p-1 text-white shrink-0"><i data-lucide="check" class="w-3 h-3"></i></div>
+                <span id="toast-msg" class="text-xs font-bold text-slate-800 dark:text-white truncate">Notification</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const CONSTANTS = { 
+            WHATSAPP: "917483640694", 
+            MAP_URL: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.6853759902644!2d77.4600983148231!3d13.055653990799718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3d0b2f5b5b09%3A0x6b8f3b1b6b8f3b1b!2sBangalore%20International%20Exhibition%20Centre!5e0!3m2!1sen!2sin!4v1689000000000!5m2!1sen!2sin" 
+        };
+        
+        const I18N = {
+            en: {
+                nav_home: "Home", nav_services: "Services", nav_cart: "Cart", nav_account: "Profile", nav_support: "Support",
+                hero_title: "IMTEX 2026 Companion", hero_desc: "Architecting revenue engines for your exhibition space.",
+                btn_explore: "Explore Services", cat_digital: "Digital Tech", cat_branding: "Branding", cat_expo: "Expo Strategy", cat_leads: "Lead Gen", cat_gifts: "Gifts",
+                cart_title: "Your Selection", cart_empty: "Cart is empty", checkout_title: "Exhibitor Info", btn_checkout: "Request Quote",
+                acc_title: "Exhibitor Profile", acc_edit: "Edit Profile", acc_history: "Inquiry History", acc_settings: "App Settings",
+                sup_title: "Help Center", sup_faq: "FAQ", sup_contact: "Contact Us", sup_map: "Venue Map",
+                lbl_name: "Contact Name", lbl_co: "Company", lbl_stall: "Stall No.", lbl_email: "Email", lbl_phone: "Phone",
+                settings_title: "Settings", settings_lang: "Language", settings_appearance: "Appearance", settings_accent: "Brand Color",
+                add_to_cart: "Add to Cart"
+            },
+            de: {
+                nav_home: "Start", nav_services: "Dienste", nav_cart: "Korb", nav_account: "Profil", nav_support: "Hilfe",
+                hero_title: "IMTEX 2026 Partner", hero_desc: "Umsatzmotoren für Ihren Messestand entwerfen.",
+                btn_explore: "Entdecken", cat_digital: "Digital", cat_branding: "Marke", cat_expo: "Strategie", cat_leads: "Leads", cat_gifts: "Geschenke",
+                cart_title: "Auswahl", cart_empty: "Korb leer", checkout_title: "Info", btn_checkout: "Anfragen",
+                acc_title: "Ausstellerprofil", acc_edit: "Bearbeiten", acc_history: "Verlauf", acc_settings: "Einstellungen",
+                sup_title: "Hilfezentrum", sup_faq: "FAQ", sup_contact: "Kontakt", sup_map: "Karte",
+                lbl_name: "Name", lbl_co: "Firma", lbl_stall: "Stand", lbl_email: "E-Mail", lbl_phone: "Tel",
+                settings_title: "Einstellungen", settings_lang: "Sprache", settings_appearance: "Design", settings_accent: "Farbe",
+                add_to_cart: "In den Warenkorb"
+            },
+            fr: {
+                nav_home: "Accueil", nav_services: "Services", nav_cart: "Panier", nav_account: "Profil", nav_support: "Aide",
+                hero_title: "Compagnon IMTEX", hero_desc: "Concevoir des moteurs de revenus pour votre espace.",
+                btn_explore: "Explorer", cat_digital: "Numérique", cat_branding: "Marque", cat_expo: "Stratégie", cat_leads: "Pistes", cat_gifts: "Cadeaux",
+                cart_title: "Sélection", cart_empty: "Vide", checkout_title: "Infos", btn_checkout: "Demander",
+                acc_title: "Profil Exposant", acc_edit: "Modifier", acc_history: "Historique", acc_settings: "Réglages",
+                sup_title: "Centre d'aide", sup_faq: "FAQ", sup_contact: "Contact", sup_map: "Plan",
+                lbl_name: "Nom", lbl_co: "Société", lbl_stall: "Stand", lbl_email: "Email", lbl_phone: "Tél",
+                settings_title: "Paramètres", settings_lang: "Langue", settings_appearance: "Apparence", settings_accent: "Couleur",
+                add_to_cart: "Ajouter au panier"
+            },
+            ja: {
+                nav_home: "ホーム", nav_services: "サービス", nav_cart: "カート", nav_account: "プロフ", nav_support: "サポート",
+                hero_title: "IMTEX 2026 パートナー", hero_desc: "展示スペースを収益エンジンに設計します。",
+                btn_explore: "探検する", cat_digital: "デジタル", cat_branding: "ブランド", cat_expo: "戦略", cat_leads: "リード", cat_gifts: "ギフト",
+                cart_title: "選択", cart_empty: "空です", checkout_title: "情報", btn_checkout: "見積もり",
+                acc_title: "出展者プロフ", acc_edit: "編集", acc_history: "履歴", acc_settings: "設定",
+                sup_title: "ヘルプ", sup_faq: "FAQ", sup_contact: "連絡先", sup_map: "地図",
+                lbl_name: "氏名", lbl_co: "会社", lbl_stall: "ブース", lbl_email: "メール", lbl_phone: "電話",
+                settings_title: "設定", settings_lang: "言語", settings_appearance: "外観", settings_accent: "色",
+                add_to_cart: "カートに追加"
+            },
+            zh: {
+                nav_home: "首页", nav_services: "服务", nav_cart: "购物车", nav_account: "资料", nav_support: "支持",
+                hero_title: "IMTEX 2026 助手", hero_desc: "为您的展位打造营收引擎。",
+                btn_explore: "浏览服务", cat_digital: "数字", cat_branding: "品牌", cat_expo: "策略", cat_leads: "获客", cat_gifts: "礼品",
+                cart_title: "您的选择", cart_empty: "空的", checkout_title: "信息", btn_checkout: "询价",
+                acc_title: "参展商资料", acc_edit: "编辑", acc_history: "历史", acc_settings: "设置",
+                sup_title: "帮助中心", sup_faq: "常见问题", sup_contact: "联系", sup_map: "地图",
+                lbl_name: "姓名", lbl_co: "公司", lbl_stall: "展位", lbl_email: "邮箱", lbl_phone: "电话",
+                settings_title: "设置", settings_lang: "语言", settings_appearance: "外观", settings_accent: "颜色",
+                add_to_cart: "加入购物车"
+            },
+            hi: {
+                nav_home: "होम", nav_services: "सेवाएं", nav_cart: "कार्ट", nav_account: "प्रोफाइल", nav_support: "सहयोग",
+                hero_title: "IMTEX 2026 साथी", hero_desc: "आपके स्टाल को मुनाफे का इंजन बनाएं।",
+                btn_explore: "खोजें", cat_digital: "डिजिटल", cat_branding: "ब्रांडिंग", cat_expo: "रणनीति", cat_leads: "लीड्स", cat_gifts: "उपहार",
+                cart_title: "चयन", cart_empty: "खाली है", checkout_title: "विवरण", btn_checkout: "अनुरोध",
+                acc_title: "प्रदर्शक प्रोफाइल", acc_edit: "संपादित करें", acc_history: "इतिहास", acc_settings: "सेटिंग्स",
+                sup_title: "सहायता केंद्र", sup_faq: "प्रश्न", sup_contact: "संपर्क", sup_map: "मानचित्र",
+                lbl_name: "नाम", lbl_co: "कंपनी", lbl_stall: "स्टाल", lbl_email: "ईमेल", lbl_phone: "फोन",
+                settings_title: "सेटिंग्स", settings_lang: "भाषा", settings_appearance: "रूप", settings_accent: "रंग",
+                add_to_cart: "कार्ट में जोड़ें"
+            },
+            kn: {
+                nav_home: "ಮುಖಪುಟ", nav_services: "ಸೇವೆಗಳು", nav_cart: "ಕಾರ್ಟ್", nav_account: "ಪ್ರೊಫೈಲ್", nav_support: "ಸಹಾಯ",
+                hero_title: "IMTEX 2026 ಸಂಗಾತಿ", hero_desc: "ನಿಮ್ಮ ಮಳಿಗೆಯನ್ನು ಲಾಭದಾಯಕವಾಗಿಸಿ.",
+                btn_explore: "ನೋಡಿ", cat_digital: "ಡಿಜಿಟಲ್", cat_branding: "ಬ್ರಾಂಡ್", cat_expo: "ತಂತ್ರ", cat_leads: "ಗ್ರಾಹಕರು", cat_gifts: "ಉಡುಗೊರೆ",
+                cart_title: "ಆಯ್ಕೆ", cart_empty: "ಖಾಲಿಯಿದೆ", checkout_title: "ಮಾಹಿತಿ", btn_checkout: "ವಿಚಾರಿಸಿ",
+                acc_title: "ಪ್ರದರ್ಶಕ ಮಾಹಿತಿ", acc_edit: "ತಿದ್ದುಪಡಿ", acc_history: "ಇತಿಹಾಸ", acc_settings: "ಸಂಯೋಜನೆ",
+                sup_title: "ಸಹಾಯ ಕೇಂದ್ರ", sup_faq: "ಪ್ರಶ್ನೆಗಳು", sup_contact: "ಸಂಪರ್ಕ", sup_map: "ನಕ್ಷೆ",
+                lbl_name: "ಹೆಸರು", lbl_co: "ಕಂಪನಿ", lbl_stall: "ಮಳಿಗೆ", lbl_email: "ಇಮೇಲ್", lbl_phone: "ದೂರವಾಣಿ",
+                settings_title: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", settings_lang: "ಭಾಷೆ", settings_appearance: "ವಿನ್ಯಾಸ", settings_accent: "ಬಣ್ಣ",
+                add_to_cart: "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ"
+            },
+            ta: {
+                nav_home: "முகப்பு", nav_services: "சேவை", nav_cart: "கூடை", nav_account: "சுயவிவரம்", nav_support: "உதவி",
+                hero_title: "IMTEX 2026 துணை", hero_desc: "வருவாய் இயந்திரமாக உங்கள் கடையை மாற்றவும்.",
+                btn_explore: "ஆராய", cat_digital: "டிஜிட்டல்", cat_branding: "பிராண்ட்", cat_expo: "வியூகம்", cat_leads: "லீட்ஸ்", cat_gifts: "பரிசு",
+                cart_title: "தேர்வு", cart_empty: "காலி", checkout_title: "தகவல்", btn_checkout: "கேட்க",
+                acc_title: "சுயவிவரம்", acc_edit: "திருத்த", acc_history: "வரலாறு", acc_settings: "அமைப்பு",
+                sup_title: "உதவி மையம்", sup_faq: "கேள்விகள்", sup_contact: "தொடர்பு", sup_map: "வரைபடம்",
+                lbl_name: "பெயர்", lbl_co: "நிறுவனம்", lbl_stall: "கடை", lbl_email: "மின்னஞ்சல்", lbl_phone: "பேசி",
+                settings_title: "அமைப்புகள்", settings_lang: "மொழி", settings_appearance: "தோற்றம்", settings_accent: "நிறம்",
+                add_to_cart: "கூடையில் சேர்க்க"
+            },
+            te: {
+                nav_home: "హోమ్", nav_services: "సేవలు", nav_cart: "కార్ట్", nav_account: "ప్రొఫైల్", nav_support: "సహాయం",
+                hero_title: "IMTEX 2026 భాగస్వామి", hero_desc: "మీ స్టాల్‌ను ఆదాయ వనరుగా మార్చండి.",
+                btn_explore: "చూడండి", cat_digital: "డిజిటల్", cat_branding: "బ్రాండ్", cat_expo: "వ్యూహం", cat_leads: "లీడ్స్", cat_gifts: "బహుమతి",
+                cart_title: "ఎంపిక", cart_empty: "ఖాళీ", checkout_title: "సమాచారం", btn_checkout: "అడగండి",
+                acc_title: "ప్రొఫైల్", acc_edit: "మార్చు", acc_history: "చరిత్ర", acc_settings: "సెట్టింగ్",
+                sup_title: "సహాయ కేంద్రం", sup_faq: "ప్రశ్నలు", sup_contact: "సంప్రదించు", sup_map: "మ్యాప్",
+                lbl_name: "పేరు", lbl_co: "కంపెనీ", lbl_stall: "స్టాల్", lbl_email: "ఈమెయిల్", lbl_phone: "ఫోన్",
+                settings_title: "సెట్టింగులు", settings_lang: "భాష", settings_appearance: "రూపం", settings_accent: "రంగు",
+                add_to_cart: "కార్ట్‌లో చేర్చండి"
+            },
+            mr: {
+                nav_home: "होम", nav_services: "सेवा", nav_cart: "कार्ट", nav_account: "प्रोफाईल", nav_support: "मदत",
+                hero_title: "IMTEX 2026 जोडीदार", hero_desc: "आपल्या स्टॉलला कमाईचे साधन बनवा.",
+                btn_explore: "पहा", cat_digital: "डिजिटल", cat_branding: "ब्रँड", cat_expo: "धोरण", cat_leads: "लीड्स", cat_gifts: "भेट",
+                cart_title: "निवड", cart_empty: "रिकामे", checkout_title: "माहिती", btn_checkout: "विनंती",
+                acc_title: "प्रोफाईल", acc_edit: "संपादित", acc_history: "इतिहास", acc_settings: "सेटिंग्ज",
+                sup_title: "मदत केंद्र", sup_faq: "प्रश्न", sup_contact: "संपर्क", sup_map: "नकाशा",
+                lbl_name: "नाव", lbl_co: "कंपनी", lbl_stall: "स्टॉल", lbl_email: "ईमेल", lbl_phone: "फोन",
+                settings_title: "सेटिंग्ज", settings_lang: "भाषा", settings_appearance: "देखावा", settings_accent: "रंग",
+                add_to_cart: "कार्टमध्ये टाका"
+            }
+        };
+
+        const LANGUAGES = [
+            { code: 'en', name: 'English', flag: '🇺🇸' }, { code: 'de', name: 'Deutsch', flag: '🇩🇪' }, { code: 'fr', name: 'Français', flag: '🇫🇷' },
+            { code: 'ja', name: '日本語', flag: '🇯🇵' }, { code: 'zh', name: '中文', flag: '🇨🇳' }, { code: 'hi', name: 'हिंदी', flag: '🇮🇳' },
+            { code: 'kn', name: 'ಕನ್ನಡ', flag: '🇮🇳' }, { code: 'ta', name: 'தமிழ்', flag: '🇮🇳' }, { code: 'te', name: 'తెలుగు', flag: '🇮🇳' }, { code: 'mr', name: 'मराठी', flag: '🇮🇳' }
+        ];
+
+        const CATALOG = [
+            { id: 'digital', icon: 'smartphone', titleKey: 'cat_digital', desc: 'App Dev, PWA, Chatbots', items: [{ id: 'd1', name: 'Expo App', price: 1500 }, { id: 'd2', name: 'Landing Page', price: 500 }, { id: 'd3', name: 'AI Bot', price: 800 }] },
+            { id: 'branding', icon: 'palette', titleKey: 'cat_branding', desc: 'Identity, 3D Booths', items: [{ id: 'b1', name: 'Brand Identity', price: 1200 }, { id: 'b2', name: '3D Booth Design', price: 900 }] },
+            { id: 'expo', icon: 'map', titleKey: 'cat_expo', desc: 'Visitor Flow, Smart Badges', items: [{ id: 'e1', name: 'Flow Strategy', price: 600 }, { id: 'e2', name: 'NFC Badges', price: 300 }] },
+            { id: 'leads', icon: 'users', titleKey: 'cat_leads', desc: 'LinkedIn, WhatsApp Ads', items: [{ id: 'm1', name: 'LinkedIn Ads', price: 800 }, { id: 'm2', name: 'WhatsApp Bot', price: 400 }] },
+            { id: 'gifts', icon: 'gift', titleKey: 'cat_gifts', desc: 'Hampers, Eco Kits', items: [{ id: 'g1', name: 'Choco Hampers', price: 500 }, { id: 'g2', name: 'Eco Kits', price: 20 }] }
+        ];
+
+        class AppState {
+            constructor() {
+                this.lang = localStorage.getItem('bd_lang') || 'en';
+                this.theme = localStorage.getItem('bd_theme') || 'light';
+                this.accent = localStorage.getItem('bd_accent') || 'gold';
+                this.cart = JSON.parse(localStorage.getItem('bd_cart') || '[]');
+                this.user = JSON.parse(localStorage.getItem('bd_user') || '{"name":"","company":"","stall":"","phone":"","email":""}');
+                this.route = 'home';
+                this.cat = null;
+                this.init();
+            }
+            init() { this.applyTheme(); this.applyLang(); this.renderSettings(); this.updateBadge(); }
+            
+            setThemeMode(m) { this.theme = m; localStorage.setItem('bd_theme', m); this.applyTheme(); }
+            setAccent(c) { this.accent = c; localStorage.setItem('bd_accent', c); this.applyTheme(); }
+            applyTheme() {
+                document.documentElement.classList.toggle('dark', this.theme === 'dark');
+                document.body.className = document.body.className.replace(/theme-\w+/, `theme-${this.accent}`);
+                document.getElementById(this.theme === 'dark' ? 'btn-mode-dark' : 'btn-mode-light').classList.add('bg-white', 'text-black', 'shadow-sm');
+                document.getElementById(this.theme === 'dark' ? 'btn-mode-light' : 'btn-mode-dark').classList.remove('bg-white', 'text-black', 'shadow-sm');
+            }
+            
+            setLang(c) { this.lang = c; localStorage.setItem('bd_lang', c); this.applyLang(); this.renderSettings(); router.refresh(); }
+            applyLang() { document.querySelectorAll('[data-i18n]').forEach(e => { const k = e.dataset.i18n; if(I18N[this.lang][k]) e.innerText = I18N[this.lang][k]; }); }
+            renderSettings() {
+                document.getElementById('lang-grid').innerHTML = LANGUAGES.map(l => 
+                    `<button onclick="app.setLang('${l.code}')" class="flex items-center gap-2 p-3 rounded-xl border transition-all tap-effect ${this.lang === l.code ? 'border-primary bg-primary/10 text-primary' : 'border-transparent bg-gray-50 dark:bg-white/5 text-gray-500 hover:bg-gray-100 dark:hover:bg-white/10'}">
+                        <span class="text-xl grayscale ${this.lang===l.code?'grayscale-0':''}">${l.flag}</span> <span class="text-xs font-bold">${l.name}</span>
+                    </button>`).join('');
+            }
+
+            toggleSettings() {
+                const m = document.getElementById('settings-modal'), b = document.getElementById('settings-backdrop'), p = document.getElementById('settings-panel');
+                if (m.classList.contains('hidden')) { m.classList.remove('hidden'); requestAnimationFrame(() => { b.classList.remove('opacity-0'); p.classList.remove('translate-y-full'); }); }
+                else { b.classList.add('opacity-0'); p.classList.add('translate-y-full'); setTimeout(() => m.classList.add('hidden'), 300); }
+            }
+
+            addToCart(item, cat) { this.cart.push({...item, cat, cid: Date.now()}); this.saveCart(); this.toast(I18N[this.lang].add_to_cart || 'Added'); }
+            remCart(cid) { this.cart = this.cart.filter(i => i.cid !== cid); this.saveCart(); if(this.route==='cart') router.renderCart(); this.toast('Removed'); }
+            saveCart() { localStorage.setItem('bd_cart', JSON.stringify(this.cart)); this.updateBadge(); }
+            updateBadge() { const b = document.getElementById('cart-badge'); b.innerText = this.cart.length; b.classList.toggle('hidden', this.cart.length===0); }
+            
+            saveUser(field, val) { 
+                this.user[field] = val; 
+                localStorage.setItem('bd_user', JSON.stringify(this.user)); 
+            }
+
+            toast(msg) {
+                const t = document.getElementById('toast'), m = document.getElementById('toast-msg');
+                m.innerText = msg; t.classList.remove('opacity-0', '-translate-y-4'); t.classList.add('opacity-100', 'translate-y-0');
+                setTimeout(() => { t.classList.remove('opacity-100', 'translate-y-0'); t.classList.add('opacity-0', '-translate-y-4'); }, 2000);
+            }
+        }
+
+        class Router {
+            constructor() { this.m = document.getElementById('main-view'); }
+            navigate(r, p=null) { app.route = r; app.cat = p; document.querySelectorAll('.nav-item').forEach(e => e.classList.remove('active')); const n = document.getElementById(`nav-${r}`); if(n) n.classList.add('active'); this.refresh(); }
+            refresh() {
+                this.m.innerHTML = ''; this.m.scrollTop = 0;
+                if(app.route==='home') this.renderHome();
+                else if(app.route==='services') app.cat ? this.renderCat() : this.renderServices();
+                else if(app.route==='cart') this.renderCart();
+                else if(app.route==='account') this.renderAccount();
+                else if(app.route==='support') this.renderSupport();
+                lucide.createIcons();
+                this.m.firstChild?.classList.add('animate-fade-in');
+            }
+
+            renderHome() {
+                const t = I18N[app.lang];
+                this.m.innerHTML = `
+                <div class="p-5 space-y-6 pb-10">
+                    <div class="relative overflow-hidden rounded-[2rem] bg-slate-900 text-white shadow-2xl shadow-primary/20 p-8 flex flex-col justify-between aspect-[4/3] group">
+                        <div class="absolute top-0 right-0 w-72 h-72 bg-primary/30 rounded-full blur-[80px] -mr-20 -mt-20 group-hover:bg-primary/40 transition duration-1000"></div>
+                        <div class="absolute bottom-0 left-0 w-40 h-40 bg-white/10 rounded-full blur-[60px] -ml-10 -mb-10"></div>
+                        <div class="relative z-10"><div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center mb-5 border border-white/10"><i data-lucide="zap" class="w-6 h-6 text-primary"></i></div><h1 class="text-3xl font-bold leading-tight mb-2 tracking-tight">${t.hero_title}</h1><p class="text-slate-300 text-sm font-medium leading-relaxed">${t.hero_desc}</p></div>
+                        <button onclick="router.navigate('services')" class="relative z-10 w-max bg-white text-slate-900 px-6 py-3.5 rounded-xl font-bold text-xs shadow-lg flex items-center gap-2 tap-effect hover:bg-gray-50">${t.btn_explore} <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4 px-1"><h2 class="text-lg font-bold dark:text-white">${t.nav_services}</h2><button onclick="router.navigate('services')" class="text-xs font-bold text-primary flex items-center">View All <i data-lucide="chevron-right" class="w-3 h-3 ml-0.5"></i></button></div>
+                        <div class="grid grid-cols-2 gap-4">${CATALOG.slice(0,4).map(c=>`<div onclick="router.navigate('services','${c.id}')" class="glass-card p-5 rounded-[1.25rem] flex flex-col gap-3 tap-effect shadow-sm hover:shadow-md dark:bg-white/5 dark:border-white/5"><div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary"><i data-lucide="${c.icon}" class="w-5 h-5"></i></div><div><h3 class="font-bold text-sm dark:text-gray-100 leading-tight">${t[c.titleKey]}</h3><p class="text-[10px] text-gray-400 mt-1 line-clamp-1">${c.desc}</p></div></div>`).join('')}</div>
+                    </div>
+                    <div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+                        <div class="min-w-[150px] bg-white dark:bg-dark-card p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm"><p class="text-[10px] uppercase font-bold text-gray-400">Visitors</p><p class="text-2xl font-bold text-slate-800 dark:text-white mt-1">12.5k</p><div class="flex items-center text-[10px] text-emerald-500 font-bold mt-1"><i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +14%</div></div>
+                        <div class="min-w-[150px] bg-white dark:bg-dark-card p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm"><p class="text-[10px] uppercase font-bold text-gray-400">Leads</p><p class="text-2xl font-bold text-slate-800 dark:text-white mt-1">450</p><div class="flex items-center text-[10px] text-emerald-500 font-bold mt-1"><i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +28%</div></div>
+                    </div>
+                </div>`;
+            }
+
+            renderServices() {
+                const t = I18N[app.lang];
+                this.m.innerHTML = `<div class="p-5 space-y-4 pt-6"><h2 class="text-2xl font-bold dark:text-white px-1 mb-6">${t.nav_services}</h2>${CATALOG.map(c=>`<div onclick="router.navigate('services','${c.id}')" class="group bg-white dark:bg-dark-card p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 flex items-center gap-4 tap-effect transition-all"><div class="w-14 h-14 rounded-2xl bg-gray-50 dark:bg-white/5 flex items-center justify-center text-gray-400 group-hover:text-primary group-hover:bg-primary/10 transition-colors"><i data-lucide="${c.icon}" class="w-7 h-7"></i></div><div class="flex-1 min-w-0"><h3 class="font-bold text-slate-900 dark:text-white text-base">${t[c.titleKey]}</h3><p class="text-xs text-gray-500 dark:text-gray-400 truncate mt-1">${c.desc}</p></div><div class="w-8 h-8 rounded-full bg-gray-50 dark:bg-white/5 flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i></div></div>`).join('')}</div>`;
+            }
+
+            renderCat() {
+                const t = I18N[app.lang], c = CATALOG.find(x=>x.id===app.cat);
+                this.m.innerHTML = `<div class="min-h-full bg-slate-50 dark:bg-dark-bg"><div class="bg-slate-900 dark:bg-dark-card text-white p-6 pb-12 rounded-b-[2.5rem] shadow-xl relative overflow-hidden"><div class="absolute top-0 right-0 w-48 h-48 bg-primary rounded-full blur-[60px] opacity-20 -mr-10 -mt-10"></div><button onclick="router.navigate('services')" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center mb-6 hover:bg-white/20 transition tap-effect"><i data-lucide="arrow-left" class="w-5 h-5"></i></button><div class="relative z-10"><div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center mb-4 shadow-lg shadow-primary/30"><i data-lucide="${c.icon}" class="w-6 h-6 text-white"></i></div><h2 class="text-2xl font-bold mb-2">${t[c.titleKey]}</h2><p class="text-slate-300 text-sm leading-relaxed">${c.desc}</p></div></div><div class="px-5 -mt-6 space-y-4 pb-10">${c.items.map((i,x)=>`<div class="bg-white dark:bg-dark-card p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 animate-slide-up" style="animation-delay:${x*50}ms"><div class="flex justify-between items-start mb-3"><h3 class="font-bold text-slate-800 dark:text-white text-md pr-4">${i.name}</h3><span class="text-primary font-bold bg-primary/10 px-2 py-1 rounded-md text-[10px] whitespace-nowrap">PRO</span></div><div class="flex items-center justify-between pt-3 border-t border-gray-50 dark:border-gray-700"><button onclick="app.addToCart({name:'${i.name}',id:'${i.id}'},'${t[c.titleKey]}')" class="flex-1 bg-slate-900 dark:bg-white dark:text-black text-white py-3 rounded-xl text-xs font-bold shadow-lg flex items-center justify-center gap-2 tap-effect hover:bg-slate-800 transition"><i data-lucide="plus" class="w-3 h-3"></i> ${t.add_to_cart || 'Add'}</button></div></div>`).join('')}</div></div>`;
+            }
+
+            renderCart() {
+                const t = I18N[app.lang], empty = app.cart.length===0;
+                this.m.innerHTML = `<div class="p-5 min-h-full"><h2 class="text-2xl font-bold dark:text-white mb-6 flex items-center gap-3">${t.cart_title} <span class="text-sm font-normal text-gray-400 bg-gray-100 dark:bg-white/10 px-2.5 py-0.5 rounded-full">${app.cart.length}</span></h2>${empty?`<div class="flex flex-col items-center justify-center py-20 text-center opacity-60"><div class="w-20 h-20 bg-gray-100 dark:bg-white/5 rounded-full flex items-center justify-center mb-4"><i data-lucide="shopping-cart" class="w-8 h-8 text-gray-400"></i></div><h3 class="font-bold text-gray-600 dark:text-gray-300 mb-2">${t.cart_empty}</h3><button onclick="router.navigate('services')" class="text-primary font-bold text-sm">Browse Catalog</button></div>`:`<div class="space-y-4 mb-8">${app.cart.map(i=>`<div class="bg-white dark:bg-dark-card p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 flex items-center justify-between group"><div class="flex items-center gap-4"><div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary"><i data-lucide="check-circle" class="w-5 h-5"></i></div><div><h4 class="font-bold text-sm text-slate-800 dark:text-white">${i.name}</h4><p class="text-[10px] text-gray-400 uppercase tracking-wide">${i.cat}</p></div></div><button onclick="app.remCart(${i.cid})" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-300 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('')}</div><div class="bg-white dark:bg-dark-card p-6 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800 relative overflow-hidden"><div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-transparent"></div><h3 class="font-bold text-lg dark:text-white mb-6 flex items-center"><i data-lucide="clipboard-list" class="w-5 h-5 mr-2 text-primary"></i> ${t.checkout_title}</h3><form onsubmit="handleCheckout(event)" class="space-y-4"><div><label class="l">${t.lbl_co}</label><input class="inp" value="${app.user.company}" oninput="app.saveUser('company',this.value)" required></div><div class="grid grid-cols-2 gap-4"><div><label class="l">${t.lbl_stall}</label><input class="inp" value="${app.user.stall}" oninput="app.saveUser('stall',this.value)" required></div><div><label class="l">${t.lbl_phone}</label><input type="tel" class="inp" value="${app.user.phone}" oninput="app.saveUser('phone',this.value)" required></div></div><div><label class="l">${t.lbl_email}</label><input type="email" class="inp" value="${app.user.email}" oninput="app.saveUser('email',this.value)" required></div><button type="submit" class="w-full mt-4 bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-xl font-bold text-sm shadow-lg shadow-emerald-500/20 tap-effect flex items-center justify-center gap-2 transition-colors"><i data-lucide="message-circle" class="w-5 h-5"></i> ${t.btn_checkout}</button></form></div>`}`;
+            }
+
+            renderAccount() {
+                const t = I18N[app.lang];
+                this.m.innerHTML = `
+                <div class="min-h-full pb-20">
+                    <div class="bg-white dark:bg-dark-card p-6 pb-12 pt-10 rounded-b-[2.5rem] shadow-sm relative text-center">
+                        <div class="relative mx-auto w-24 h-24 mb-4">
+                            <div class="w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-gray-700 shadow-xl">
+                                <div class="w-full h-full bg-slate-900 flex items-center justify-center text-white font-bold text-2xl">
+                                    ${app.user.name ? app.user.name.charAt(0).toUpperCase() : 'U'}
+                                </div>
+                            </div>
+                            <button class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full shadow-lg border-2 border-white dark:border-dark-card"><i data-lucide="camera" class="w-3 h-3"></i></button>
+                        </div>
+                        <h2 class="text-xl font-bold dark:text-white">${app.user.name || 'Guest User'}</h2>
+                        <p class="text-sm text-gray-500 mb-6">${app.user.company || 'Exhibitor'}</p>
+                        <div class="flex justify-center gap-3">
+                            <button class="bg-slate-900 dark:bg-white dark:text-black text-white px-5 py-2 rounded-full text-xs font-bold shadow-lg tap-effect">${t.acc_edit}</button>
+                            <button onclick="app.toggleSettings()" class="bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 px-5 py-2 rounded-full text-xs font-bold hover:bg-gray-200 tap-effect"><i data-lucide="settings" class="w-3 h-3 inline mr-1"></i> ${t.acc_settings}</button>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-4 -mt-4">
+                        <div class="bg-white dark:bg-dark-card p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
+                            <h3 class="font-bold text-sm text-gray-400 uppercase tracking-wider mb-4">${t.acc_history}</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4 opacity-60"><div class="w-10 h-10 bg-gray-100 dark:bg-white/5 rounded-full flex items-center justify-center"><i data-lucide="clock" class="w-4 h-4 text-gray-400"></i></div><div><p class="text-sm font-bold dark:text-gray-300">No recent inquiries</p><p class="text-xs text-gray-400">Start exploring services</p></div></div>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-dark-card p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
+                            <h3 class="font-bold text-sm text-gray-400 uppercase tracking-wider mb-4">Account Details</h3>
+                            <div class="space-y-3">
+                                <div><label class="text-[10px] font-bold text-gray-400 uppercase">${t.lbl_name}</label><input class="w-full border-b border-gray-100 dark:border-gray-700 bg-transparent py-1 text-sm font-medium focus:outline-none focus:border-primary transition-colors dark:text-white" value="${app.user.name}" placeholder="Enter Name" oninput="app.saveUser('name',this.value)"></div>
+                                <div><label class="text-[10px] font-bold text-gray-400 uppercase">${t.lbl_co}</label><input class="w-full border-b border-gray-100 dark:border-gray-700 bg-transparent py-1 text-sm font-medium focus:outline-none focus:border-primary transition-colors dark:text-white" value="${app.user.company}" placeholder="Enter Company" oninput="app.saveUser('company',this.value)"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            renderSupport() {
+                const t = I18N[app.lang];
+                this.m.innerHTML = `
+                <div class="p-5 space-y-6">
+                    <div><h2 class="text-2xl font-bold dark:text-white mb-2">${t.sup_title}</h2><p class="text-sm text-gray-500">24/7 Priority Support for IMTEX 2026</p></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="tel:${CONSTANTS.WHATSAPP}" class="bg-emerald-50 dark:bg-emerald-900/10 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-900/30 flex flex-col items-center justify-center gap-2 tap-effect"><div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-emerald-500/30"><i data-lucide="phone" class="w-5 h-5"></i></div><span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">Call Us</span></a>
+                        <a href="https://wa.me/${CONSTANTS.WHATSAPP}" target="_blank" class="bg-blue-50 dark:bg-blue-900/10 p-4 rounded-2xl border border-blue-100 dark:border-blue-900/30 flex flex-col items-center justify-center gap-2 tap-effect"><div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/30"><i data-lucide="message-circle" class="w-5 h-5"></i></div><span class="text-xs font-bold text-blue-700 dark:text-blue-400">WhatsApp</span></a>
+                    </div>
+                    <div class="bg-white dark:bg-dark-card p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
+                        <h3 class="font-bold text-sm text-slate-800 dark:text-white mb-4 flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-2 text-primary"></i> ${t.sup_map}</h3>
+                        <div class="aspect-video bg-gray-100 dark:bg-black/20 rounded-xl flex items-center justify-center relative overflow-hidden group border border-gray-200 dark:border-gray-700">
+                             <iframe src="${CONSTANTS.MAP_URL}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-3 text-center">BIEC, 10th Mile, Tumkur Road, Madavara Post, Bangalore - 562 123, Karnataka (India).</p>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-sm text-gray-400 uppercase tracking-wider">${t.sup_faq}</h3>
+                        ${['Booth Setup Guidelines', 'Electricity & WiFi', 'Logistics Partner'].map(q=>`<div class="bg-white dark:bg-dark-card p-4 rounded-xl border border-gray-100 dark:border-gray-800 flex justify-between items-center tap-effect"><span class="text-sm font-medium dark:text-gray-200">${q}</span><i data-lucide="chevron-down" class="w-4 h-4 text-gray-400"></i></div>`).join('')}
+                    </div>
+                </div>`;
+            }
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault(); if(app.cart.length===0) return;
+            const t = I18N[app.lang], m = `*BUILDORA IMTEX 2026 Inquiry*\n\n*Client:* ${app.user.company}\n*Stall:* ${app.user.stall}\n*Contact:* ${app.user.phone}\n*Email:* ${app.user.email}\n\n*Services:*\n${app.cart.map((i,x)=>`${x+1}. ${i.name} [${i.cat}]`).join('\n')}`;
+            window.open(`https://wa.me/${CONSTANTS.WHATSAPP}?text=${encodeURIComponent(m)}`, '_blank');
+        }
+
+        const app = new AppState(); const router = new Router();
+        document.addEventListener('DOMContentLoaded', ()=>{ router.navigate('home'); });
+        
+        const s = document.createElement('style');
+        s.innerHTML = `.l { display:block; font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; } .inp { width: 100%; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.75rem; font-size: 0.875rem; transition: all 0.2s; } .dark .inp { background-color: rgba(0,0,0,0.2); border-color: #334155; color: white; } .inp:focus { outline: none; border-color: var(--primary-color); ring: 1px solid var(--primary-color); }`;
+        document.head.appendChild(s);
+    </script>
+</body>
+</html>
