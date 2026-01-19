@@ -42,11 +42,14 @@
     <style>
         :root { --app-height: 100%; --primary-color: #EAB308; }
         
+        /* FIX: Use 100dvh for mobile browsers to handle address bars correctly */
         html, body { 
-            height: 100%; 
+            height: 100dvh; 
+            width: 100vw;
             margin: 0; 
             padding: 0; 
-            overflow: hidden; 
+            overflow: hidden; /* Prevent body scroll */
+            position: fixed; /* Lock body in place */
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
         
@@ -55,7 +58,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
         }
 
         .dark body { background-color: #020617; }
@@ -87,6 +89,12 @@
             }
             .dark #app {
                 border: 1px solid rgba(255,255,255,0.1);
+            }
+            /* Reset body to normal for desktop view */
+            html, body {
+                position: static;
+                overflow: auto;
+                background-color: #f1f5f9;
             }
         }
 
@@ -149,7 +157,8 @@
         </header>
 
         <!-- Main Content -->
-        <main id="main-view" class="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar relative pb-32 scroll-smooth bg-slate-50 dark:bg-dark-bg">
+        <!-- FIX: Added min-h-0 to ensure flex child scrolls correctly without overflow issues -->
+        <main id="main-view" class="flex-1 w-full min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar relative pb-32 scroll-smooth bg-slate-50 dark:bg-dark-bg">
             <!-- Injected via JS -->
         </main>
 
